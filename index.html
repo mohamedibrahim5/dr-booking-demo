@@ -1,462 +1,528 @@
-<title>د. محمود سليمان</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>د. محمود أحمد سليمان</title>
 <meta name="theme-color" content="#1A5C48">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
 <style>
-:root{
-  --bg:#F3EFE8;--sur:#FFF;--sur2:#F8F5F0;
-  --pri:#1A5C48;--prd:#0E3D30;--prl:#E8F5EF;
-  --gld:#B8921C;--gll:#FBF3DC;--gbtn:#C9A227;
-  --fg:#1A1915;--mu:#7A7265;--bd:#E0D9CF;
-  --sh:0 2px 12px rgba(0,0,0,.08);
-  --th:56px;--bh:64px;
-  color-scheme:light;
-}
-@media(prefers-color-scheme:dark){:root{
-  --bg:#111B13;--sur:#1A2B1C;--sur2:#1E3020;
-  --pri:#2A8C6A;--prd:#1A5C48;--prl:#0E2A1E;
-  --gld:#C9A227;--gll:#1E1A07;--gbtn:#C9A227;
-  --fg:#EDE8DF;--mu:#9A9590;--bd:#253A28;--sh:0 2px 12px rgba(0,0,0,.4);
-  color-scheme:dark;
-}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;overflow:hidden;}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);direction:rtl;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+:root{
+  --g:#1A5C48;--gd:#0E3D30;--gl:#E8F5EF;
+  --au:#C9A227;--al:#FBF3DC;
+  --bg:#F5F2ED;--sur:#FFFFFF;
+  --fg:#1A1915;--mu:#6B6560;--bd:#E2DDD7;
+  --r:16px;--sh:0 4px 24px rgba(0,0,0,.08);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
 
-/* ── CHROME ─────────────────────────── */
-/* status-bar fill */
-body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:99;}
-/* topbar */
-#tb{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--th);background:var(--pri);display:flex;align-items:center;gap:10px;padding:0 max(16px,env(safe-area-inset-left,0px));z-index:90;}
-#tb-ttl{color:#fff;font-weight:800;font-size:14px;flex:1;text-align:center;}
-#tb-bk{display:none;background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:8px;padding:6px 11px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;}
-/* scrollable main */
-#mn{position:fixed;
-  top:calc(env(safe-area-inset-top,0px) + var(--th));
-  bottom:calc(env(safe-area-inset-bottom,0px) + var(--bh));
-  left:0;right:0;
-  overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;
-  background:var(--bg);}
-/* bottom tabs */
-#nav{position:fixed;bottom:0;left:0;right:0;
-  height:calc(var(--bh) + env(safe-area-inset-bottom,0px));
-  background:var(--sur);border-top:1px solid var(--bd);
-  display:flex;align-items:flex-start;
-  padding-bottom:env(safe-area-inset-bottom,0px);
-  box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:90;}
-.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:10px;height:var(--bh);background:none;border:none;cursor:pointer;color:var(--mu);font-family:inherit;font-size:11px;font-weight:600;transition:color .2s;}
-.tb.on{color:var(--pri);}
-.tb-ic{font-size:21px;line-height:1;}
-.tb-dot{width:5px;height:5px;border-radius:50%;background:var(--pri);opacity:0;margin-top:-2px;transition:opacity .2s;}
-.tb.on .tb-dot{opacity:1;}
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:0 max(20px,5vw);}
+.nav-in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-av{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid var(--g);}
+.nav-av img{width:100%;height:100%;object-fit:cover;}
+.nav-name{font-size:14px;font-weight:800;color:var(--g);line-height:1.2;}
+.nav-spec{font-size:10px;color:var(--mu);}
+.nav-cta{background:var(--g);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.nav-cta:hover{background:var(--gd);}
 
-/* ── SCREENS ─────────────────────────
-   KEY FIX: min-height uses dvh calc — works with position:fixed parent */
-.scr{display:none;flex-direction:column;gap:14px;
-  padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
-  min-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--th) - env(safe-area-inset-bottom,0px) - var(--bh));}
-.scr.on{display:flex;animation:fu .3s ease both;}
-@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ── HERO ── */
+.hero{background:linear-gradient(145deg,var(--g) 0%,var(--gd) 100%);padding:52px max(20px,5vw) 0;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;top:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04);}
+.hero::after{content:'';position:absolute;bottom:0;right:10%;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.03);}
+.hero-in{max-width:900px;margin:0 auto;display:flex;align-items:flex-end;gap:28px;position:relative;z-index:1;}
+.hero-txt{flex:1;padding-bottom:40px;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:30px;margin-bottom:16px;}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{color:#fff;font-size:clamp(22px,5vw,34px);font-weight:900;line-height:1.25;margin-bottom:10px;}
+.hero-sub{color:rgba(255,255,255,.75);font-size:14px;margin-bottom:22px;line-height:1.7;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-prim{background:var(--au);color:#1a1200;border:none;border-radius:12px;padding:13px 24px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 20px rgba(201,162,39,.4);transition:transform .2s cubic-bezier(.34,1.56,.64,1);}
+.btn-prim:hover{transform:translateY(-2px);}
+.btn-sec{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:13px 20px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s;}
+.btn-sec:hover{background:rgba(255,255,255,.28);}
+.hero-ph{width:clamp(150px,30vw,210px);flex-shrink:0;position:relative;}
+.hero-ph img{width:100%;border-radius:18px 18px 0 0;filter:drop-shadow(0 -8px 24px rgba(0,0,0,.2));}
+.hero-stars{position:absolute;top:12px;right:12px;background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:5px;box-shadow:var(--sh);}
+.hero-stars span{font-size:11px;font-weight:800;color:var(--g);}
 
-/* ── HOME ─────────────────────────── */
-.dc{background:linear-gradient(150deg,var(--pri),var(--prd));border-radius:18px;padding:18px 16px;display:flex;gap:14px;align-items:center;overflow:hidden;position:relative;}
-.dc::after{content:'';position:absolute;left:-20px;bottom:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.05);}
-.dph{width:72px;height:72px;border-radius:50%;border:2.5px solid rgba(255,255,255,.5);overflow:hidden;flex-shrink:0;position:relative;}
-.dph::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.25);animation:pr 2.5s ease-out infinite;}
-@keyframes pr{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
-.dph img{width:100%;height:100%;object-fit:cover;}
-.dn{color:#fff;font-size:16px;font-weight:900;line-height:1.2;}
-.ds{color:rgba(255,255,255,.75);font-size:11px;line-height:1.4;margin-top:2px;}
-.dbs{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
-.dbg{background:rgba(255,255,255,.18);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.2);}
-.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.sb{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sh);}
-.sn{font-size:21px;font-weight:900;color:var(--pri);line-height:1;}
-.sl{font-size:10px;color:var(--mu);margin-top:3px;}
-.bc{background:var(--gbtn);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;border:none;font-family:inherit;width:100%;text-align:right;box-shadow:0 4px 20px rgba(201,162,39,.35);transition:transform .2s cubic-bezier(.34,1.56,.64,1);}
-.bc:active{transform:scale(.97);}
-.bci{width:48px;height:48px;border-radius:12px;background:rgba(0,0,0,.12);display:grid;place-items:center;font-size:22px;flex-shrink:0;}
-.bct{flex:1;}.bt1{font-size:15px;font-weight:900;color:#1A1200;}.bt2{font-size:11px;color:rgba(0,0,0,.5);margin-top:2px;}
-.sh{font-size:14px;font-weight:700;margin-bottom:-4px;}
-.sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.sc{background:var(--sur);border:1.5px solid var(--bd);border-radius:14px;padding:13px 10px;text-align:center;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
-.sc:active{border-color:var(--pri);background:var(--prl);transform:scale(1.03);}
-.sci{font-size:24px;margin-bottom:5px;}.scn{font-size:12px;font-weight:700;}.scp{font-size:11px;color:var(--gld);font-weight:600;margin-top:2px;}
-.rv{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;box-shadow:var(--sh);}
-.rh{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
-.ra{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0;}
-.rn{font-size:13px;font-weight:700;}.rst{color:#F59E0B;font-size:12px;}
-.rt{font-size:12px;color:var(--mu);line-height:1.6;}
-/* clinic info */
-.ci{background:var(--sur);border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:var(--sh);}
-.ci-r{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--bd);}
-.ci-r:last-child{border-bottom:none;}
-.ci-ic{width:34px;height:34px;border-radius:9px;background:var(--prl);display:grid;place-items:center;font-size:16px;flex-shrink:0;}
-.ci-t{font-size:13px;font-weight:700;line-height:1.3;}
-.ci-s{font-size:11px;color:var(--mu);}
-/* CTA fill card — flex:1 fills remaining space */
-.cta-fill{flex:1;min-height:90px;background:linear-gradient(160deg,var(--pri),var(--prd));border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
-.cta-fill::before{content:'';position:absolute;top:-30px;left:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07);}
-.cta-top{position:relative;}
-.cta-top-ic{font-size:26px;margin-bottom:6px;}
-.cta-top-nm{color:#fff;font-size:14px;font-weight:900;}
-.cta-top-sp{color:rgba(255,255,255,.65);font-size:11px;margin-top:2px;}
-.cta-btn{background:#fff;color:var(--pri);border:none;border-radius:11px;padding:11px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;width:100%;box-shadow:0 4px 15px rgba(0,0,0,.2);}
+/* ── STATS ── */
+.stats{background:#fff;padding:0 max(20px,5vw);}
+.stats-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);border-radius:0 0 20px 20px;overflow:hidden;box-shadow:var(--sh);}
+.stat{padding:20px 16px;text-align:center;border-left:1px solid var(--bd);}
+.stat:last-child{border-left:none;}
+.stat-n{font-size:clamp(22px,4vw,30px);font-weight:900;color:var(--g);line-height:1;}
+.stat-l{font-size:11px;color:var(--mu);margin-top:4px;}
 
-/* ── WIZARD ─────────────────────────── */
-.wp{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);}
-.wpl{font-size:12px;color:var(--mu);display:flex;justify-content:space-between;margin-bottom:8px;}
-.wpt{height:5px;background:var(--bd);border-radius:5px;overflow:hidden;}
-.wpf{height:100%;background:var(--gld);border-radius:5px;transition:width .4s;}
-.wdots{display:flex;justify-content:space-between;margin-top:12px;}
-.wd{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
-.wdc{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mu);transition:all .3s;}
-.wd.dn .wdc{background:var(--pri);border-color:var(--pri);color:#fff;}
-.wd.ac .wdc{background:var(--gld);border-color:var(--gld);color:#fff;}
-.wdl{font-size:10px;color:var(--mu);}
-.wd.ac .wdl{color:var(--gld);font-weight:700;}
-.card{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:var(--sh);}
-.ch{font-size:12px;font-weight:700;color:var(--mu);margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em;}
-.wv{display:none;flex-direction:column;gap:14px;animation:fu .3s ease both;}
-.wv.ac{display:flex;}
-.wsg{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.wso{border:2px solid var(--bd);border-radius:13px;padding:13px 10px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
-.wso.on{border-color:var(--pri);background:var(--prl);transform:scale(1.03);}
-.wso .si{font-size:22px;display:block;margin-bottom:4px;}
-.wso .sn{font-size:12px;font-weight:700;}
-.wso .sp{font-size:11px;color:var(--mu);}
-.wso.on .sn{color:var(--pri);}
-.dstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;}
-.dstrip::-webkit-scrollbar{display:none;}
-.dbtn{flex-shrink:0;min-width:54px;border:2px solid var(--bd);border-radius:11px;padding:8px 6px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;transition:all .2s;}
-.dbtn.on{background:var(--pri);border-color:var(--pri);color:#fff;}
-.dbtn .dd{font-size:9px;display:block;}.dbtn .dn2{font-size:19px;font-weight:800;line-height:1;}.dbtn .dm{font-size:9px;display:block;opacity:.8;}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
-.tbtn{border:2px solid var(--bd);border-radius:9px;padding:9px 4px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;font-size:12px;font-weight:600;transition:all .2s;}
-.tbtn.on{background:var(--pri);border-color:var(--pri);color:#fff;}
-.tbtn.tk{opacity:.3;cursor:not-allowed;text-decoration:line-through;}
-.tbtn .ts{font-size:9px;display:block;margin-top:2px;}
-.fg2{margin-bottom:12px;}
-.fl{font-size:12px;font-weight:700;display:block;margin-bottom:5px;}
-.fi{width:100%;padding:11px 13px;border:2px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--fg);font-family:inherit;font-size:14px;outline:none;transition:border .2s;}
-.fi:focus{border-color:var(--pri);}
-.fi::placeholder{color:var(--mu);}
-.fh{font-size:11px;color:var(--mu);margin-top:3px;}
-.sum{background:var(--gll);border:1px solid var(--gld);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
-.sr2{display:flex;justify-content:space-between;font-size:13px;}
-.sk{color:var(--mu);}.sv2{font-weight:700;color:var(--pri);}
-.bp{display:block;width:100%;background:var(--pri);color:#fff;border:none;border-radius:13px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
-.bp:active{transform:scale(.97);}
-.bp:disabled{opacity:.4;cursor:not-allowed;transform:none;}
-.bp.gld{background:var(--gbtn);color:#1a1200;}
-.bbk{display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--mu);font-family:inherit;font-size:13px;cursor:pointer;padding:4px 0;}
+/* ── SECTION TEMPLATE ── */
+section{padding:60px max(20px,5vw);}
+.sec-in{max-width:900px;margin:0 auto;}
+.sec-head{text-align:center;margin-bottom:36px;}
+.sec-label{display:inline-block;background:var(--gl);color:var(--g);font-size:11px;font-weight:700;padding:5px 14px;border-radius:30px;margin-bottom:10px;letter-spacing:.04em;}
+.sec-title{font-size:clamp(20px,4vw,28px);font-weight:900;line-height:1.3;}
+.sec-sub{color:var(--mu);font-size:14px;margin-top:8px;}
+
+/* ── ABOUT ── */
+.about{background:#fff;}
+.about-in{display:flex;gap:36px;align-items:center;}
+.about-img{width:200px;flex-shrink:0;position:relative;}
+.about-img img{width:100%;border-radius:18px;box-shadow:var(--sh);}
+.about-img::after{content:'';position:absolute;inset:-8px;border-radius:22px;border:2px dashed var(--g);opacity:.25;z-index:-1;}
+.about-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+.atag{background:var(--gl);color:var(--g);font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;}
+.about-txt h3{font-size:20px;font-weight:900;margin-bottom:10px;}
+.about-txt p{color:var(--mu);font-size:14px;line-height:1.9;margin-bottom:14px;}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;}
+.svc-card{background:#fff;border:1.5px solid var(--bd);border-radius:16px;padding:20px 16px;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);text-align:center;}
+.svc-card:hover{border-color:var(--g);box-shadow:0 8px 28px rgba(26,92,72,.12);transform:translateY(-4px);}
+.svc-ic{font-size:36px;margin-bottom:10px;}
+.svc-nm{font-size:14px;font-weight:700;margin-bottom:4px;}
+.svc-pr{font-size:13px;color:var(--au);font-weight:700;}
+.svc-desc{font-size:12px;color:var(--mu);margin-top:5px;line-height:1.5;}
+
+/* ── BOOKING ── */
+#booking{background:linear-gradient(160deg,var(--g),var(--gd));padding:60px max(20px,5vw);}
+#booking .sec-label{background:rgba(255,255,255,.18);color:#fff;}
+#booking .sec-title{color:#fff;}
+#booking .sec-sub{color:rgba(255,255,255,.7);}
+.book-box{background:#fff;border-radius:20px;padding:28px;box-shadow:0 12px 48px rgba(0,0,0,.18);}
+/* progress */
+.prog{margin-bottom:24px;}
+.prog-bar{height:5px;background:#E2DDD7;border-radius:5px;overflow:hidden;margin-bottom:12px;}
+.prog-fill{height:100%;background:var(--au);border-radius:5px;transition:width .4s;}
+.prog-steps{display:flex;justify-content:space-between;}
+.pstep{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.pstep-c{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mu);transition:all .3s;}
+.pstep.dn .pstep-c{background:var(--g);border-color:var(--g);color:#fff;}
+.pstep.ac .pstep-c{background:var(--au);border-color:var(--au);color:#fff;}
+.pstep-l{font-size:10px;color:var(--mu);}
+.pstep.ac .pstep-l{color:var(--au);font-weight:700;}
+/* steps */
+.bstep{display:none;flex-direction:column;gap:16px;animation:fd .3s ease both;}
+.bstep.on{display:flex;}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.opt{border:2px solid var(--bd);border-radius:12px;padding:14px 12px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.opt:hover{border-color:var(--g);}
+.opt.on{border-color:var(--g);background:var(--gl);}
+.opt .oi{font-size:24px;display:block;margin-bottom:5px;}
+.opt .on2{font-size:13px;font-weight:700;}
+.opt .op{font-size:11px;color:var(--mu);}
+.opt.on .on2{color:var(--g);}
+.dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+.dates::-webkit-scrollbar{display:none;}
+.dbc{flex-shrink:0;min-width:56px;border:2px solid var(--bd);border-radius:11px;padding:9px 7px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;transition:all .2s;}
+.dbc.on{background:var(--g);border-color:var(--g);color:#fff;}
+.dbc .dd{font-size:9px;}.dbc .dn{font-size:20px;font-weight:800;line-height:1;}.dbc .dm{font-size:9px;opacity:.8;}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.tbc{border:2px solid var(--bd);border-radius:9px;padding:9px 4px;cursor:pointer;text-align:center;background:transparent;color:var(--fg);font-family:inherit;font-size:12px;font-weight:600;transition:all .2s;}
+.tbc.on{background:var(--g);border-color:var(--g);color:#fff;}
+.tbc.tk{opacity:.3;cursor:not-allowed;text-decoration:line-through;}
+.tbc .ts{font-size:9px;display:block;margin-top:2px;}
+.fld{margin-bottom:14px;}
+.fl{display:block;font-size:12px;font-weight:700;margin-bottom:5px;}
+.fi{width:100%;padding:11px 14px;border:2px solid var(--bd);border-radius:11px;background:#fff;color:var(--fg);font-family:inherit;font-size:14px;outline:none;transition:border .2s;}
+.fi:focus{border-color:var(--g);}
+.fi::placeholder{color:#aaa;}
+.hint{font-size:11px;color:var(--mu);margin-top:3px;}
+.sum-box{background:var(--al);border:1px solid var(--au);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;}
+.sum-k{color:var(--mu);}.sum-v{font-weight:700;color:var(--g);}
+.btn-next{display:block;width:100%;background:var(--g);color:#fff;border:none;border-radius:12px;padding:14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.btn-next:hover{background:var(--gd);transform:translateY(-1px);}
+.btn-next:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.btn-next.gld{background:var(--au);color:#1a1200;}
+.btn-back{display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--mu);font-family:inherit;font-size:13px;cursor:pointer;padding:4px 0;}
 /* confirm */
-.cw{text-align:center;padding:16px 0;}
-.ck{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--pri),var(--prd));display:grid;place-items:center;box-shadow:0 4px 20px rgba(26,92,72,.3);animation:pop .6s cubic-bezier(.34,1.56,.64,1) both;}
-@keyframes pop{from{transform:scale(0) rotate(-180deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-.ck svg{width:36px;height:36px;fill:#fff;}
-.ct{font-size:20px;font-weight:900;animation:fu .4s .2s both;}
-.cs{color:var(--mu);font-size:13px;margin:5px 0 14px;animation:fu .4s .3s both;}
-.cref{background:var(--gll);border:1px solid var(--gld);border-radius:11px;padding:11px;font-size:20px;font-weight:800;color:var(--pri);letter-spacing:.08em;margin-bottom:14px;animation:fu .4s .4s both;}
+.conf{text-align:center;padding:16px 0;}
+.conf-ic{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gd));display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 6px 24px rgba(26,92,72,.3);animation:pop .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.conf-ic svg{width:36px;height:36px;fill:#fff;}
+.conf-title{font-size:22px;font-weight:900;animation:fd .4s .2s both;}
+.conf-sub{color:var(--mu);font-size:13px;margin:5px 0 16px;animation:fd .4s .3s both;}
+.conf-ref{background:var(--al);border:1px solid var(--au);border-radius:11px;padding:12px;font-size:22px;font-weight:800;color:var(--g);letter-spacing:.08em;margin-bottom:16px;animation:fd .4s .4s both;}
 /* whatsapp preview */
-.waw{background:#0A1612;border-radius:16px;overflow:hidden;border:1px solid #1E3028;animation:fu .5s .6s both;}
-.wt{background:#1A5C48;padding:10px 14px;display:flex;align-items:center;gap:10px;}
-.wa{width:32px;height:32px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
-.wa svg{width:18px;height:18px;fill:#fff;}
-.wtn{color:#fff;font-size:13px;font-weight:700;}.wts{color:rgba(255,255,255,.65);font-size:10px;}
-.wb{padding:12px 14px;}
-.wbb{background:#1E3028;border-radius:0 12px 12px 12px;padding:11px 13px;display:inline-block;max-width:92%;}
-.wbt{color:#E8F5E9;font-size:13px;line-height:1.6;}
-.wbt .hi{color:#25D366;font-weight:700;}
-.wbtime{color:rgba(255,255,255,.4);font-size:10px;margin-top:5px;text-align:left;}
+.wa-wrap{background:#0d1b0f;border-radius:16px;overflow:hidden;border:1px solid #1a3020;animation:fd .5s .6s both;}
+.wa-head{background:#1A5C48;padding:11px 14px;display:flex;align-items:center;gap:10px;}
+.wa-av{width:34px;height:34px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
+.wa-av svg{width:19px;height:19px;fill:#fff;}
+.wa-nm{color:#fff;font-size:13px;font-weight:700;}.wa-st{color:rgba(255,255,255,.65);font-size:10px;}
+.wa-body{padding:12px 14px;}
+.wa-bubble{background:#1a3020;border-radius:0 12px 12px 12px;padding:11px 13px;display:inline-block;max-width:92%;}
+.wa-txt{color:#E8F5E9;font-size:13px;line-height:1.65;}
+.wa-txt .hi{color:#25D366;font-weight:700;}
+.wa-time{color:rgba(255,255,255,.4);font-size:10px;margin-top:5px;text-align:left;}
 
-/* ── DASHBOARD ─────────────────────── */
-.dg-hey{font-size:12px;color:var(--mu);}
-.dg-name{font-size:20px;font-weight:900;}
-.dg-date{font-size:11px;color:var(--gld);font-weight:600;margin-top:2px;}
-.dst{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
-.ds2{background:var(--sur);border:1px solid var(--bd);border-radius:13px;padding:13px 12px;box-shadow:var(--sh);}
-.di{font-size:18px;margin-bottom:5px;}.dn2{font-size:24px;font-weight:900;line-height:1;}.dl{font-size:10px;color:var(--mu);margin-top:3px;}
-.cg{color:var(--pri);}.cgo{color:var(--gld);}.cb{color:#1565C0;}
-.al{background:var(--sur);border:1px solid var(--bd);border-radius:14px;overflow:hidden;box-shadow:var(--sh);}
-.alh{padding:12px 15px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;}
-.alt{font-size:14px;font-weight:700;}
-.alc{background:var(--pri);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
-.ar{padding:11px 15px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;}
-.ar:last-child{border-bottom:none;}
-.atm{font-size:11px;font-weight:700;color:var(--mu);min-width:42px;text-align:center;}
-.adot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-.d1{background:#22C55E;}.d2{background:#3B82F6;}.d3{background:var(--bd);}
-.ai{flex:1;}.an{font-size:13px;font-weight:700;line-height:1.2;}.atp{font-size:11px;color:var(--mu);}
-.ast{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
-.s1{background:#DCFCE7;color:#15803D;}.s2{background:#DBEAFE;color:#1D4ED8;}.s3{background:var(--sur2);color:var(--mu);border:1px solid var(--bd);}
-@media(prefers-color-scheme:dark){.s1{background:#14532D;color:#86EFAC;}.s2{background:#1E3A5F;color:#93C5FD;}}
-.nb{background:var(--sur);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;display:flex;gap:11px;box-shadow:var(--sh);}
-.nic{width:40px;height:40px;border-radius:11px;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
-.nt{font-size:13px;font-weight:700;margin-bottom:3px;}
-.ntx{font-size:12px;color:var(--mu);line-height:1.5;}
-.ntm{font-size:10px;color:var(--mu);margin-top:5px;}
-.nnw{background:var(--pri);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;}
+/* ── REVIEWS ── */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.rev-card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px;box-shadow:var(--sh);}
+.rev-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.rev-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;}
+.rev-nm{font-size:14px;font-weight:700;line-height:1.2;}.rev-st{color:#F59E0B;font-size:13px;}
+.rev-tx{font-size:13px;color:var(--mu);line-height:1.75;}
+.rev-service{display:inline-block;background:var(--gl);color:var(--g);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:10px;}
+
+/* ── LOCATION ── */
+.loc{background:#fff;}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+.loc-info{display:flex;flex-direction:column;gap:14px;}
+.loc-row{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--bg);border-radius:13px;border:1px solid var(--bd);}
+.loc-ic{width:40px;height:40px;border-radius:11px;background:var(--gl);display:grid;place-items:center;font-size:18px;flex-shrink:0;}
+.loc-t{font-size:14px;font-weight:700;line-height:1.3;}.loc-s{font-size:12px;color:var(--mu);margin-top:2px;}
+.loc-map{background:linear-gradient(145deg,var(--gl),#D4EDDA);border-radius:16px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--bd);}
+.loc-map-ic{font-size:48px;}
+.loc-map-t{font-size:14px;font-weight:700;color:var(--g);}
+.loc-map-s{font-size:12px;color:var(--mu);}
+.loc-cta{display:block;width:100%;background:var(--g);color:#fff;border:none;border-radius:12px;padding:13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center;margin-top:6px;transition:background .2s;}
+.loc-cta:hover{background:var(--gd);}
+
+/* ── FOOTER ── */
+footer{background:var(--gd);color:rgba(255,255,255,.8);text-align:center;padding:28px max(20px,5vw);font-size:13px;line-height:1.8;}
+footer strong{color:#fff;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .hero-in{flex-direction:column;align-items:flex-start;}
+  .hero-ph{width:140px;align-self:flex-end;position:absolute;bottom:0;left:20px;}
+  .hero-txt{padding-bottom:160px;}
+  .about-in{flex-direction:column;}
+  .about-img{width:100%;max-width:280px;margin:0 auto;}
+  .loc-grid{grid-template-columns:1fr;}
+  .opt-grid{grid-template-columns:1fr 1fr;}
+}
 
 /* push notification */
-@keyframes pa{0%{transform:translateY(-90px);opacity:0}12%{transform:translateY(0);opacity:1}80%{transform:translateY(0);opacity:1}100%{transform:translateY(-90px);opacity:0}}
-.push{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--th) + 8px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));background:var(--sur);border:1px solid var(--bd);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.2);padding:11px 13px;display:flex;gap:10px;align-items:center;z-index:200;animation:pa 4s ease both;}
-.pi{width:34px;height:34px;border-radius:9px;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
-.pi svg{width:19px;height:19px;fill:#fff;}
-.ph{font-size:12px;font-weight:700;}.ps{font-size:11px;color:var(--mu);}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes pa{0%{transform:translateY(-100px);opacity:0}12%{transform:none;opacity:1}80%{transform:none;opacity:1}100%{transform:translateY(-100px);opacity:0}}
+.push{position:fixed;top:76px;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));background:#fff;border:1px solid var(--bd);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.18);padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:999;animation:pa 4.5s ease both;}
+.push-ic{width:36px;height:36px;border-radius:10px;background:#25D366;display:grid;place-items:center;flex-shrink:0;}
+.push-ic svg{width:20px;height:20px;fill:#fff;}
+.push-t{font-size:12px;font-weight:700;}.push-s{font-size:11px;color:var(--mu);}
 </style>
+</head>
+<body>
 
-<!-- STATUS BAR + TOPBAR -->
-<div id="tb">
-  <button id="tb-bk" onclick="go('home')">→</button>
-  <div id="tb-ttl">د. محمود أحمد سليمان</div>
-  <div style="width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.4);overflow:hidden;flex-shrink:0;">
-    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCABkAGQDASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAQFBgMCB//EADQQAAIBAwIEBAQEBwAAAAAAAAECAwAEEQUSITFBUWEGExQiMnGBkRUjQlJiobHB0eHw/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAeEQEBAQABBQEAAAAAAAAAAAAAARECEiExQVH/2gAMAwEAAhEDEQA/AP3GiiivGpRRRQBRRRQBVTqV1LZ2jzxQNcOuMRr1PNW6KAUJQ3WrSyXV3Hb6XHJ2cUBzIcdT5q5061k02ylSJzcKspdX5OR6+lX6KAiiivGgCiiigCiiigCiiigPzHd3mo6/dJqO0x26n7pFG0Y6VrdFFFAFFFFAH//Z" alt="" style="width:100%;height:100%;object-fit:cover;">
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <div class="nav-logo">
+      <div class="nav-av"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCABkAGQDASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAQFBgMCB//EADQQAAIBAwIEBAQEBwAAAAAAAAECAwAEEQUSITFBUWEGExQiMnGBkRUjQlJiobHB0eHw/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAeEQEBAQABBQEAAAAAAAAAAAAAARECEiExQVH/2gAMAwEAAhEDEQA/AP3GiiivGpRRRQBRRRQBVTqV1LZ2jzxQNcOuMRr1PNW6KAUJQ3WrSyXV3Hb6XHJ2cUBzIcdT5q5061k02ylSJzcKspdX5OR6+lX6KAiiivGgCiiigCiiigCiiigPzHd3mo6/dJqO0x26n7pFG0Y6VrdFFFAFFFFAH//Z" alt=""></div>
+      <div><div class="nav-name">د. محمود أحمد سليمان</div><div class="nav-spec">أخصائي نساء وتوليد</div></div>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">📅 احجزي موعد</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <div class="hero-badge">متاح اليوم • مواعيد فورية</div>
+      <h1>د. محمود أحمد<br>سليمان</h1>
+      <div class="hero-sub">أخصائي نساء وتوليد وعلاج تأخر الإنجاب<br>خبرة +١٠ سنوات • المهندسين، الجيزة</div>
+      <div class="hero-btns">
+        <button class="btn-prim" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">📅 احجزي موعدك دلوقتي</button>
+        <button class="btn-sec" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">تعرفي على الدكتور ←</button>
+      </div>
+    </div>
+    <div class="hero-ph">
+      <div class="hero-stars"><span>⭐</span><span>4.9</span></div>
+      <img src="data:image/jpeg;base64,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" alt="د. محمود سليمان">
+    </div>
   </div>
 </div>
 
-<!-- MAIN SCROLL AREA -->
-<div id="mn">
-
-  <!-- HOME SCREEN -->
-  <div class="scr on" id="scrHome">
-
-    <!-- Doctor card -->
-    <div class="dc">
-      <div class="dph">
-        <img src="data:image/jpeg;base64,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" alt="د. محمود" style="width:100%;height:100%;object-fit:cover;">
-      </div>
-      <div>
-        <div class="dn">د. محمود أحمد سليمان</div>
-        <div class="ds">أخصائي نساء وتوليد • علاج تأخر الإنجاب • ICSI</div>
-        <div class="dbs">
-          <span class="dbg">✓ متاح اليوم</span>
-          <span class="dbg">⭐ 4.9</span>
-          <span class="dbg">١٤ ألف+ متابع</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="sr">
-      <div class="sb"><div class="sn" id="c1">٠</div><div class="sl">مريضة حامل</div></div>
-      <div class="sb"><div class="sn" id="c2">٠</div><div class="sl">ولادة ناجحة</div></div>
-      <div class="sb"><div class="sn" id="c3">٠</div><div class="sl">سنوات خبرة</div></div>
-    </div>
-
-    <!-- Book CTA -->
-    <button class="bc" onclick="go('book')">
-      <div class="bci">📅</div>
-      <div class="bct"><div class="bt1">احجزي موعدك دلوقتي</div><div class="bt2">مواعيد متاحة اليوم • بدون انتظار</div></div>
-      <span style="font-size:18px;color:rgba(0,0,0,.35);">←</span>
-    </button>
-
-    <!-- Services -->
-    <div class="sh">خدماتنا</div>
-    <div class="sg">
-      <div class="sc" onclick="go('book')"><div class="sci">🩺</div><div class="scn">كشف نساء وتوليد</div><div class="scp">٣٥٠ جنيه</div></div>
-      <div class="sc" onclick="go('book')"><div class="sci">🤰</div><div class="scn">متابعة حمل</div><div class="scp">٢٥٠ جنيه</div></div>
-      <div class="sc" onclick="go('book')"><div class="sci">👶</div><div class="scn">تأخر الإنجاب</div><div class="scp">٥٠٠ جنيه</div></div>
-      <div class="sc" onclick="go('book')"><div class="sci">🔬</div><div class="scn">حقن مجهري ICSI</div><div class="scp">٤٠٠ جنيه</div></div>
-    </div>
-
-    <!-- Reviews -->
-    <div class="sh">ماذا يقول مرضانا؟</div>
-    <div class="rv"><div class="rh"><div class="ra" style="background:linear-gradient(135deg,#1A5C48,#2A8C6A);">س</div><div><div class="rn">سارة محمود</div><div class="rst">⭐⭐⭐⭐⭐</div></div></div><div class="rt">"الدكتور محمود من أحسن دكاترة النساء — متعاون جداً وحجز الموعد عبر التطبيق كان سهل! 💚"</div></div>
-    <div class="rv"><div class="rh"><div class="ra" style="background:linear-gradient(135deg,#B8921C,#C9A227);">ن</div><div><div class="rn">نهال عبد الله</div><div class="rst">⭐⭐⭐⭐⭐</div></div></div><div class="rt">"بعد ما اتعالجت منه من تأخر الإنجاب — الحمد لله معاي طفل دلوقتي 🤰"</div></div>
-
-    <!-- Clinic info -->
-    <div class="sh">معلومات العيادة</div>
-    <div class="ci">
-      <div class="ci-r"><div class="ci-ic">📍</div><div><div class="ci-t">شارع جامعة الدول العربية</div><div class="ci-s">المهندسين، الجيزة — الدور الثالث</div></div></div>
-      <div class="ci-r"><div class="ci-ic">⏰</div><div><div class="ci-t">السبت — الخميس</div><div class="ci-s">٩:٠٠ صباحاً حتى ٧:٠٠ مساءً</div></div></div>
-      <div class="ci-r"><div class="ci-ic">📞</div><div style="flex:1"><div class="ci-t">للاستفسار والمواعيد</div><div class="ci-s">01000000000</div></div><button onclick="go('book')" style="background:var(--pri);color:#fff;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">احجزي</button></div>
-    </div>
-
-    <!-- CTA fill — flex:1 fills remaining space -->
-    <div class="cta-fill">
-      <div class="cta-top">
-        <div class="cta-top-ic">🏥</div>
-        <div class="cta-top-nm">عيادة د. محمود سليمان</div>
-        <div class="cta-top-sp">أخصائي نساء وتوليد • علاج تأخر الإنجاب</div>
-      </div>
-      <div>
-        <div style="color:rgba(255,255,255,.7);font-size:11px;margin-bottom:10px;">٣ خطوات بسيطة وموعدك محجوز ✨</div>
-        <button class="cta-btn" onclick="go('book')">📅 احجزي دلوقتي</button>
-      </div>
-    </div>
-
-  </div><!-- /scrHome -->
-
-  <!-- BOOKING SCREEN -->
-  <div class="scr" id="scrBook">
-    <!-- Progress -->
-    <div class="wp">
-      <div class="wpl"><span id="slbl">الخطوة ١ من ٤</span><span id="spct">٢٥٪</span></div>
-      <div class="wpt"><div class="wpf" id="pf" style="width:25%"></div></div>
-      <div class="wdots">
-        <div class="wd ac" id="d1"><div class="wdc">١</div><div class="wdl">الخدمة</div></div>
-        <div class="wd" id="d2"><div class="wdc">٢</div><div class="wdl">الموعد</div></div>
-        <div class="wd" id="d3"><div class="wdc">٣</div><div class="wdl">بياناتك</div></div>
-        <div class="wd" id="d4"><div class="wdc">٤</div><div class="wdl">تأكيد</div></div>
-      </div>
-    </div>
-    <!-- Step 1 -->
-    <div class="wv ac" id="sv1">
-      <div class="card"><div class="ch">اختاري الخدمة</div>
-        <div class="wsg">
-          <button class="wso" data-s="كشف نساء وتوليد" data-p="٣٥٠ جنيه" onclick="pSvc(this)"><span class="si">🩺</span><span class="sn">كشف نساء</span><span class="sp">٣٥٠ جنيه</span></button>
-          <button class="wso" data-s="متابعة حمل" data-p="٢٥٠ جنيه" onclick="pSvc(this)"><span class="si">🤰</span><span class="sn">متابعة حمل</span><span class="sp">٢٥٠ جنيه</span></button>
-          <button class="wso" data-s="علاج تأخر الإنجاب" data-p="٥٠٠ جنيه" onclick="pSvc(this)"><span class="si">👶</span><span class="sn">تأخر الإنجاب</span><span class="sp">٥٠٠ جنيه</span></button>
-          <button class="wso" data-s="حقن مجهري ICSI" data-p="٤٠٠ جنيه" onclick="pSvc(this)"><span class="si">🔬</span><span class="sn">حقن مجهري</span><span class="sp">٤٠٠ جنيه</span></button>
-        </div>
-      </div>
-      <button class="bp" id="b1" disabled onclick="gStep(2)">التالي →</button>
-    </div>
-    <!-- Step 2 -->
-    <div class="wv" id="sv2">
-      <div class="card"><div class="ch">اختاري التاريخ</div><div class="dstrip" id="dstrip"></div></div>
-      <div class="card" id="tcrd" hidden><div class="ch">الوقت المتاح</div><div class="tgrid" id="tgrid"></div></div>
-      <button class="bp" id="b2" disabled onclick="gStep(3)">التالي →</button>
-      <button class="bbk" onclick="gStep(1)">→ رجوع</button>
-    </div>
-    <!-- Step 3 -->
-    <div class="wv" id="sv3">
-      <div class="sum" id="ssum"></div>
-      <div class="card">
-        <div class="fg2"><label class="fl">الاسم الكامل</label><input id="pn" class="fi" placeholder="مثال: سارة أحمد علي" oninput="chkF()"></div>
-        <div class="fg2"><label class="fl">رقم الموبايل</label><input id="pp" class="fi" type="tel" placeholder="01xxxxxxxxx" oninput="chkF()"><div class="fh">هيوصلك تأكيد على الواتساب 💬</div></div>
-        <div class="fg2" style="margin-bottom:0"><label class="fl">ملاحظات (اختياري)</label><input id="pno" class="fi" placeholder="أي تفاصيل إضافية..."></div>
-      </div>
-      <button class="bp" id="b3" disabled onclick="confBook()">تأكيد الحجز ✓</button>
-      <button class="bbk" onclick="gStep(2)">→ رجوع</button>
-    </div>
-    <!-- Step 4 -->
-    <div class="wv" id="sv4">
-      <div class="cw">
-        <div class="ck"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
-        <div class="ct">تم حجز موعدك! 🎉</div>
-        <div class="cs">شكراً يا <span id="cnm"></span> — هيوصلك تأكيد دلوقتي</div>
-        <div class="cref" id="crf">ب-٠٠١</div>
-        <div class="sum" id="csum" style="text-align:right;width:100%;"></div>
-      </div>
-      <div class="waw">
-        <div class="wt"><div class="wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div><div><div class="wtn">عيادة د. محمود سليمان 🏥</div><div class="wts">واتساب بزنس • متصل</div></div></div>
-        <div class="wb"><div class="wbb"><div class="wbt"><span class="hi">أهلاً <span id="wa-n"></span>! ✨</span><br><br>✅ <strong>تم تأكيد موعدك</strong><br>📅 <span id="wa-d"></span><br>🕙 <span id="wa-t"></span><br>💊 <span id="wa-s"></span><br><br>🔖 رقم الحجز: <span id="wa-r"></span><br><br>في أي استفسار كلمينا هنا 💚</div><div class="wbtime" id="wa-sent">الآن • ✓✓</div></div></div>
-      </div>
-      <button class="bp gld" onclick="resetBk()" style="margin-top:4px;">🔄 احجزي موعد تاني</button>
-    </div>
-  </div><!-- /scrBook -->
-
-  <!-- DASHBOARD SCREEN -->
-  <div class="scr" id="scrDash">
-    <div><div class="dg-hey">صباح الخير 👋</div><div class="dg-name">دكتور محمود!</div><div class="dg-date">الأحد، ٨ ديسمبر ٢٠٢٤</div></div>
-    <div class="dst">
-      <div class="ds2"><div class="di">📅</div><div class="dn2 cg" id="dc1">٠</div><div class="dl">مواعيد اليوم</div></div>
-      <div class="ds2"><div class="di">💰</div><div class="dn2 cgo" id="dc2">٠</div><div class="dl">إيرادات (ج.م)</div></div>
-      <div class="ds2"><div class="di">📊</div><div class="dn2 cb" id="dc3">٠</div><div class="dl">مواعيد الأسبوع</div></div>
-      <div class="ds2"><div class="di">⭐</div><div class="dn2 cgo">٤.٩</div><div class="dl">متوسط التقييم</div></div>
-    </div>
-    <div class="al">
-      <div class="alh"><div class="alt">مواعيد اليوم</div><div class="alc">٨ مواعيد</div></div>
-      <div class="ar"><div class="atm">٩:٠٠</div><div class="adot d1"></div><div class="ai"><div class="an">سارة محمود أحمد</div><div class="atp">كشف نساء وتوليد</div></div><span class="ast s1">✓ أكتملت</span></div>
-      <div class="ar"><div class="atm">٩:٣٠</div><div class="adot d1"></div><div class="ai"><div class="an">نهال عبد الله</div><div class="atp">متابعة حمل شهر ٧</div></div><span class="ast s1">✓ أكتملت</span></div>
-      <div class="ar"><div class="atm">١٠:٣٠</div><div class="adot d2"></div><div class="ai"><div class="an">رانيا إبراهيم حسن</div><div class="atp">علاج تأخر الإنجاب</div></div><span class="ast s2">● جارية</span></div>
-      <div class="ar"><div class="atm">١١:٠٠</div><div class="adot d3"></div><div class="ai"><div class="an">دنيا محمد السيد</div><div class="atp">حقن مجهري ICSI</div></div><span class="ast s3">قادمة</span></div>
-      <div class="ar"><div class="atm">٤:٠٠م</div><div class="adot d3"></div><div class="ai"><div class="an">فاطمة عمر محمد</div><div class="atp">كشف نساء وتوليد</div></div><span class="ast s3">قادمة</span></div>
-      <div class="ar"><div class="atm">٥:٠٠م</div><div class="adot d3"></div><div class="ai"><div class="an">منى سعد إبراهيم</div><div class="atp">متابعة حمل</div></div><span class="ast s3">قادمة</span></div>
-    </div>
-    <div class="nb"><div class="nic"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div><div style="flex:1"><div class="nt">آخر رسالة واتساب أُرسلت</div><div class="ntx">تم إرسال تأكيد الموعد تلقائياً لـ هبة محمود — ٤:٣٠م</div><div class="ntm">منذ ٣٢ دقيقة • <span style="color:var(--pri);font-weight:700;">✓✓ تم الاستلام</span></div></div><div class="nnw">جديد</div></div>
-  </div><!-- /scrDash -->
-
-</div><!-- /mn -->
-
-<!-- BOTTOM TABS -->
-<div id="nav">
-  <button class="tb on" id="t-home" onclick="go('home')"><span class="tb-ic">🏠</span><span>الرئيسية</span><div class="tb-dot"></div></button>
-  <button class="tb" id="t-book" onclick="go('book')"><span class="tb-ic">📅</span><span>احجزي</span><div class="tb-dot"></div></button>
-  <button class="tb" id="t-dash" onclick="go('dash')"><span class="tb-ic">📊</span><span>لوحتي</span><div class="tb-dot"></div></button>
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat"><div class="stat-n" id="c1">0</div><div class="stat-l">مريضة حامل</div></div>
+    <div class="stat"><div class="stat-n" id="c2">0</div><div class="stat-l">ولادة ناجحة</div></div>
+    <div class="stat"><div class="stat-n" id="c3">0</div><div class="stat-l">سنوات خبرة</div></div>
+  </div>
 </div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div class="sec-label">من نحن</div>
+      <div class="sec-title">تعرفي على الدكتور</div>
+    </div>
+    <div class="about-in">
+      <div class="about-img">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCABkAGQDASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAQFBgMCB//EADQQAAIBAwIEBAQEBwAAAAAAAAECAwAEEQUSITFBUWEGExQiMnGBkRUjQlJiobHB0eHw/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAeEQEBAQABBQEAAAAAAAAAAAAAARECEiExQVH/2gAMAwEAAhEDEQA/AP3GiiivGpRRRQBRRRQBVTqV1LZ2jzxQNcOuMRr1PNW6KAUJQ3WrSyXV3Hb6XHJ2cUBzIcdT5q5061k02ylSJzcKspdX5OR6+lX6KAiiivGgCiiigCiiigCiiigPzHd3mo6/dJqO0x26n7pFG0Y6VrdFFFAFFFFAH//Z" alt="د. محمود سليمان">
+        <div class="about-tags">
+          <span class="atag">✓ عضو نقابة الأطباء</span>
+          <span class="atag">✓ زمالة مصرية</span>
+          <span class="atag">✓ +١٠ سنوات خبرة</span>
+        </div>
+      </div>
+      <div class="about-txt">
+        <h3>د. محمود أحمد سليمان</h3>
+        <p>دكتور محمود من أبرز أطباء النساء والتوليد في مصر، متخصص في علاج تأخر الإنجاب وحالات الحقن المجهري ICSI. حاصل على زمالة مصرية في أمراض النساء والتوليد.</p>
+        <p>يتميز الدكتور بأسلوبه المميز في التعامل مع مرضاه، ويحرص على شرح الحالة بوضوح وتقديم أفضل خطة علاجية مناسبة لكل حالة.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;">
+          <div style="background:var(--gl);border-radius:12px;padding:12px 16px;text-align:center;flex:1;min-width:100px;">
+            <div style="font-size:22px;font-weight:900;color:var(--g);">⭐ 4.9</div>
+            <div style="font-size:11px;color:var(--mu);margin-top:2px;">تقييم المرضى</div>
+          </div>
+          <div style="background:var(--al);border-radius:12px;padding:12px 16px;text-align:center;flex:1;min-width:100px;">
+            <div style="font-size:22px;font-weight:900;color:var(--au);">١٤k+</div>
+            <div style="font-size:11px;color:var(--mu);margin-top:2px;">متابع فيسبوك</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div class="sec-label">خدماتنا</div>
+      <div class="sec-title">كل ما تحتاجيه في مكان واحد</div>
+      <div class="sec-sub">خدمات متكاملة لصحة المرأة والأمومة</div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">🩺</div>
+        <div class="svc-nm">كشف نساء وتوليد</div>
+        <div class="svc-pr">٣٥٠ جنيه</div>
+        <div class="svc-desc">فحص شامل مع استشارة متخصصة وتقرير طبي</div>
+      </div>
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">🤰</div>
+        <div class="svc-nm">متابعة الحمل</div>
+        <div class="svc-pr">٢٥٠ جنيه</div>
+        <div class="svc-desc">متابعة شهرية كاملة مع سونار وتحاليل</div>
+      </div>
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">👶</div>
+        <div class="svc-nm">علاج تأخر الإنجاب</div>
+        <div class="svc-pr">٥٠٠ جنيه</div>
+        <div class="svc-desc">تشخيص وخطة علاجية متكاملة للأزواج</div>
+      </div>
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">🔬</div>
+        <div class="svc-nm">حقن مجهري ICSI</div>
+        <div class="svc-pr">٤٠٠ جنيه</div>
+        <div class="svc-desc">استشارة وخطة ICSI بأعلى معدلات نجاح</div>
+      </div>
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">📋</div>
+        <div class="svc-nm">سونار حمل</div>
+        <div class="svc-pr">٢٠٠ جنيه</div>
+        <div class="svc-desc">سونار رباعي الأبعاد وتقرير فوري</div>
+      </div>
+      <div class="svc-card" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+        <div class="svc-ic">💊</div>
+        <div class="svc-nm">استشارة طبية</div>
+        <div class="svc-pr">١٥٠ جنيه</div>
+        <div class="svc-desc">استشارة ونصيحة طبية متخصصة عن بعد</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div class="sec-label">احجزي موعد</div>
+      <div class="sec-title">احجزي موعدك دلوقتي</div>
+      <div class="sec-sub">٣ خطوات بسيطة وموعدك محجوز ✨</div>
+    </div>
+    <div class="book-box">
+      <!-- Progress bar -->
+      <div class="prog">
+        <div class="prog-bar"><div class="prog-fill" id="pf" style="width:25%"></div></div>
+        <div class="prog-steps">
+          <div class="pstep ac" id="d1"><div class="pstep-c">١</div><div class="pstep-l">الخدمة</div></div>
+          <div class="pstep" id="d2"><div class="pstep-c">٢</div><div class="pstep-l">الموعد</div></div>
+          <div class="pstep" id="d3"><div class="pstep-c">٣</div><div class="pstep-l">بياناتك</div></div>
+          <div class="pstep" id="d4"><div class="pstep-c">٤</div><div class="pstep-l">تأكيد</div></div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="bstep on" id="sv1">
+        <div style="font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;">اختاري الخدمة</div>
+        <div class="opt-grid">
+          <button class="opt" data-s="كشف نساء وتوليد" data-p="٣٥٠ جنيه" onclick="pSvc(this)"><span class="oi">🩺</span><span class="on2">كشف نساء</span><span class="op">٣٥٠ جنيه</span></button>
+          <button class="opt" data-s="متابعة حمل" data-p="٢٥٠ جنيه" onclick="pSvc(this)"><span class="oi">🤰</span><span class="on2">متابعة حمل</span><span class="op">٢٥٠ جنيه</span></button>
+          <button class="opt" data-s="علاج تأخر الإنجاب" data-p="٥٠٠ جنيه" onclick="pSvc(this)"><span class="oi">👶</span><span class="on2">تأخر الإنجاب</span><span class="op">٥٠٠ جنيه</span></button>
+          <button class="opt" data-s="حقن مجهري ICSI" data-p="٤٠٠ جنيه" onclick="pSvc(this)"><span class="oi">🔬</span><span class="on2">حقن مجهري</span><span class="op">٤٠٠ جنيه</span></button>
+        </div>
+        <button class="btn-next" id="b1" disabled onclick="gStep(2)">التالي →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bstep" id="sv2">
+        <div style="font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;">اختاري التاريخ</div>
+        <div class="dates" id="dstrip"></div>
+        <div id="tcrd" hidden>
+          <div style="font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;">الوقت المتاح</div>
+          <div class="times" id="tgrid"></div>
+        </div>
+        <button class="btn-next" id="b2" disabled onclick="gStep(3)">التالي →</button>
+        <button class="btn-back" onclick="gStep(1)">→ رجوع</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bstep" id="sv3">
+        <div class="sum-box" id="ssum"></div>
+        <div class="fld"><label class="fl">الاسم الكامل</label><input id="pn" class="fi" placeholder="مثال: سارة أحمد علي" oninput="chkF()"></div>
+        <div class="fld"><label class="fl">رقم الموبايل</label><input id="pp" class="fi" type="tel" placeholder="01xxxxxxxxx" oninput="chkF()"><div class="hint">هيوصلك تأكيد على الواتساب 💬</div></div>
+        <div class="fld" style="margin-bottom:0"><label class="fl">ملاحظات (اختياري)</label><input id="pno" class="fi" placeholder="أي تفاصيل إضافية..."></div>
+        <button class="btn-next" id="b3" disabled onclick="confBook()">تأكيد الحجز ✓</button>
+        <button class="btn-back" onclick="gStep(2)">→ رجوع</button>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="bstep" id="sv4">
+        <div class="conf">
+          <div class="conf-ic"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+          <div class="conf-title">تم حجز موعدك! 🎉</div>
+          <div class="conf-sub">شكراً يا <span id="cnm"></span> — هيوصلك تأكيد على الواتساب دلوقتي</div>
+          <div class="conf-ref" id="crf">ب-٠٠١</div>
+          <div class="sum-box" id="csum" style="text-align:right;width:100%;margin-bottom:16px;"></div>
+        </div>
+        <div class="wa-wrap">
+          <div class="wa-head"><div class="wa-av"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div><div><div class="wa-nm">عيادة د. محمود سليمان 🏥</div><div class="wa-st">واتساب بزنس • متصل</div></div></div>
+          <div class="wa-body"><div class="wa-bubble"><div class="wa-txt"><span class="hi">أهلاً <span id="wa-n"></span>! ✨</span><br><br>✅ <strong>تم تأكيد موعدك</strong><br>📅 <span id="wa-d"></span><br>🕙 <span id="wa-t"></span><br>💊 <span id="wa-s"></span><br><br>🔖 رقم الحجز: <span id="wa-r"></span><br><br>في أي استفسار كلمينا هنا 💚</div><div class="wa-time" id="wa-sent">الآن • ✓✓</div></div></div>
+        </div>
+        <button class="btn-next gld" onclick="resetBk()" style="margin-top:12px;">🔄 احجزي موعد تاني</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:#fff;">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div class="sec-label">آراء المرضى</div>
+      <div class="sec-title">ماذا يقول مرضانا؟</div>
+      <div class="sec-sub">+٥٠٠ مريضة راضية عن الخدمة</div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card"><div class="rev-hdr"><div class="rev-av" style="background:linear-gradient(135deg,#1A5C48,#2A8C6A);">س</div><div><div class="rev-nm">سارة محمود</div><div class="rev-st">⭐⭐⭐⭐⭐</div></div></div><div class="rev-tx">"الدكتور محمود من أحسن دكاترة النساء — متعاون جداً وحجز الموعد عبر التطبيق كان سهل جداً! 💚"</div><span class="rev-service">متابعة حمل</span></div>
+      <div class="rev-card"><div class="rev-hdr"><div class="rev-av" style="background:linear-gradient(135deg,#B8921C,#C9A227);">ن</div><div><div class="rev-nm">نهال عبد الله</div><div class="rev-st">⭐⭐⭐⭐⭐</div></div></div><div class="rev-tx">"بعد ما اتعالجت منه من تأخر الإنجاب — الحمد لله معاي طفل دلوقتي 🤰 شكراً دكتور!"</div><span class="rev-service">علاج تأخر الإنجاب</span></div>
+      <div class="rev-card"><div class="rev-hdr"><div class="rev-av" style="background:linear-gradient(135deg,#1565C0,#1976D2);">ر</div><div><div class="rev-nm">رانيا إبراهيم</div><div class="rev-st">⭐⭐⭐⭐⭐</div></div></div><div class="rev-tx">"دكتور محترم جداً وبيشرح كل حاجة بالتفصيل. النظام الجديد للحجز وفرلي وقت كتير جداً!"</div><span class="rev-service">حقن مجهري ICSI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="loc">
+  <div class="sec-in">
+    <div class="sec-head">
+      <div class="sec-label">معلومات العيادة</div>
+      <div class="sec-title">مكاننا وأوقات العمل</div>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info">
+        <div class="loc-row"><div class="loc-ic">📍</div><div><div class="loc-t">شارع جامعة الدول العربية</div><div class="loc-s">المهندسين، الجيزة — الدور الثالث</div></div></div>
+        <div class="loc-row"><div class="loc-ic">⏰</div><div><div class="loc-t">السبت — الخميس</div><div class="loc-s">٩:٠٠ صباحاً حتى ٧:٠٠ مساءً</div></div></div>
+        <div class="loc-row"><div class="loc-ic">📞</div><div><div class="loc-t">للاستفسار والمواعيد</div><div class="loc-s">01000000000</div></div></div>
+        <div class="loc-row"><div class="loc-ic">💬</div><div><div class="loc-t">واتساب بزنس</div><div class="loc-s">تأكيد فوري للمواعيد</div></div></div>
+        <button class="loc-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">📅 احجزي موعدك دلوقتي</button>
+      </div>
+      <div class="loc-map">
+        <div class="loc-map-ic">🗺️</div>
+        <div class="loc-map-t">المهندسين، الجيزة</div>
+        <div class="loc-map-s">شارع جامعة الدول العربية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>عيادة د. محمود أحمد سليمان</strong><br>
+  أخصائي نساء وتوليد وعلاج تأخر الإنجاب<br>
+  المهندسين، الجيزة • ٠١٠٠٠٠٠٠٠٠٠
+</footer>
 
 <script>
 var ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-var TITLES={home:'د. محمود أحمد سليمان',book:'حجز موعد',dash:'لوحة التحكم'};
-function go(t){
-  ['home','book','dash'].forEach(id=>{
-    var cap=id[0].toUpperCase()+id.slice(1);
-    document.getElementById('scr'+cap).classList.toggle('on',id===t);
-    document.getElementById('t-'+id).classList.toggle('on',id===t);
-  });
-  document.getElementById('mn').scrollTop=0;
-  document.getElementById('tb-ttl').textContent=TITLES[t];
-  document.getElementById('tb-bk').style.display=t==='home'?'none':'block';
-  if(t==='dash')animDash();
-}
+// stats animation
 function animC(id,target,suf,dur){
   var el=document.getElementById(id),s=performance.now();
   requestAnimationFrame(function run(now){var p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,3);el.textContent=ar(Math.floor(e*target))+(suf||'');if(p<1)requestAnimationFrame(run);else el.textContent=ar(target)+(suf||'');});
 }
-setTimeout(()=>{animC('c1',1200,'+',1800);animC('c2',500,'+',1600);animC('c3',10,'+',1200);},400);
-function animDash(){animC('dc1',8,'',800);animC('dc2',7500,'',1200);animC('dc3',42,'',1000);}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){animC('c1',1200,'+',1800);animC('c2',500,'+',1600);animC('c3',10,'+',1200);io.disconnect();}});},{threshold:.5});
+io.observe(document.querySelector('.stats-in'));
+
+// booking wizard
 var S={svc:null,p:null,date:null,dateL:null,time:null,step:1};
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var MONTHS=['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var SLOTS=['٩:٠٠ص','٩:٣٠ص','١٠:٠٠ص','١٠:٣٠ص','١١:٠٠ص','١١:٣٠ص','١٢:٠٠م','٤:٠٠م','٤:٣٠م','٥:٠٠م'];
 var TAKEN=[0,2,5,8];
-function pSvc(el){document.querySelectorAll('.wso').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.svc=el.dataset.s;S.p=el.dataset.p;document.getElementById('b1').disabled=false;}
+function pSvc(el){document.querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.svc=el.dataset.s;S.p=el.dataset.p;document.getElementById('b1').disabled=false;}
 function bDates(){
   var strip=document.getElementById('dstrip');strip.innerHTML='';
   var base=new Date();base.setHours(0,0,0,0);
   var added=0,skip=0;
   while(added<7){skip++;var nd=new Date(base);nd.setDate(base.getDate()+skip);if(nd.getDay()===5)continue;
-    var btn=document.createElement('button');btn.className='dbtn';
+    var btn=document.createElement('button');btn.className='dbc';
     btn.dataset.date=nd.toISOString().split('T')[0];
     btn.dataset.label=DAYS[nd.getDay()]+' '+ar(nd.getDate())+' '+MONTHS[nd.getMonth()];
-    btn.innerHTML='<span class="dd">'+DAYS[nd.getDay()].slice(0,3)+'</span><span class="dn2">'+ar(nd.getDate())+'</span><span class="dm">'+MONTHS[nd.getMonth()].slice(0,3)+'</span>';
+    btn.innerHTML='<span class="dd">'+DAYS[nd.getDay()].slice(0,3)+'</span><span class="dn">'+ar(nd.getDate())+'</span><span class="dm">'+MONTHS[nd.getMonth()].slice(0,3)+'</span>';
     btn.onclick=function(){pDate(this);};strip.appendChild(btn);added++;}
 }
-function pDate(el){document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.date=el.dataset.date;S.dateL=el.dataset.label;S.time=null;document.getElementById('b2').disabled=true;bTimes(el.dataset.date);}
+function pDate(el){document.querySelectorAll('.dbc').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.date=el.dataset.date;S.dateL=el.dataset.label;S.time=null;document.getElementById('b2').disabled=true;bTimes(el.dataset.date);}
 function bTimes(dk){
   var grid=document.getElementById('tgrid'),hash=dk.split('-').reduce((a,b)=>a+parseInt(b),0);grid.innerHTML='';
-  SLOTS.forEach((t,i)=>{var tk=TAKEN.includes((i+hash)%SLOTS.length);var btn=document.createElement('button');btn.className='tbtn'+(tk?' tk':'');btn.dataset.time=t;btn.innerHTML=t+'<span class="ts">'+(tk?'محجوز':'متاح')+'</span>';if(!tk)btn.onclick=function(){pTime(this);};grid.appendChild(btn);});
+  SLOTS.forEach(function(t,i){var tk=TAKEN.includes((i+hash)%SLOTS.length);var btn=document.createElement('button');btn.className='tbc'+(tk?' tk':'');btn.innerHTML=t+'<span class="ts">'+(tk?'محجوز':'متاح')+'</span>';if(!tk)btn.onclick=function(){pTime(this,t);};grid.appendChild(btn);});
   document.getElementById('tcrd').hidden=false;
 }
-function pTime(el){document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.time=el.dataset.time;document.getElementById('b2').disabled=false;}
+function pTime(el,t){document.querySelectorAll('.tbc').forEach(b=>b.classList.remove('on'));el.classList.add('on');S.time=t;document.getElementById('b2').disabled=false;}
 function chkF(){var n=document.getElementById('pn').value.trim(),p=document.getElementById('pp').value.trim();document.getElementById('b3').disabled=!(n.length>=2&&p.length>=10);}
-function bSum(el){el.innerHTML='<div class="sr2"><span class="sk">الخدمة</span><span class="sv2">'+S.svc+'</span></div><div class="sr2"><span class="sk">التاريخ</span><span class="sv2">'+S.dateL+'</span></div><div class="sr2"><span class="sk">الوقت</span><span class="sv2">'+S.time+'</span></div><div class="sr2"><span class="sk">الرسوم</span><span class="sv2">'+S.p+'</span></div>';}
-var SL=['','الخطوة ١ من ٤','الخطوة ٢ من ٤','الخطوة ٣ من ٤','تم التأكيد!'],SW=['','25%','50%','75%','100%'],SA=['','٢٥٪','٥٠٪','٧٥٪','١٠٠٪'];
+function bSum(el){el.innerHTML='<div class="sum-row"><span class="sum-k">الخدمة</span><span class="sum-v">'+S.svc+'</span></div><div class="sum-row"><span class="sum-k">التاريخ</span><span class="sum-v">'+S.dateL+'</span></div><div class="sum-row"><span class="sum-k">الوقت</span><span class="sum-v">'+S.time+'</span></div><div class="sum-row"><span class="sum-k">الرسوم</span><span class="sum-v">'+S.p+'</span></div>';}
+var SW=['','25%','50%','75%','100%'];
 function gStep(n){
-  document.getElementById('sv'+S.step).classList.remove('ac');document.getElementById('sv'+n).classList.add('ac');
+  document.getElementById('sv'+S.step).classList.remove('on');document.getElementById('sv'+n).classList.add('on');
   for(var i=1;i<=4;i++){var d=document.getElementById('d'+i);d.classList.toggle('dn',i<n);d.classList.toggle('ac',i===n);}
-  document.getElementById('slbl').textContent=SL[n];document.getElementById('spct').textContent=SA[n];document.getElementById('pf').style.width=SW[n];
-  if(n===3)bSum(document.getElementById('ssum'));S.step=n;document.getElementById('mn').scrollTop=0;
+  document.getElementById('pf').style.width=SW[n];
+  if(n===3)bSum(document.getElementById('ssum'));S.step=n;
+  document.getElementById('booking').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function confBook(){
   var nm=document.getElementById('pn').value.trim(),ph=document.getElementById('pp').value.trim();
   var ref='ب-'+ar(Math.floor(100+Math.random()*900));
   document.getElementById('crf').textContent=ref;document.getElementById('cnm').textContent=nm.split(' ')[0];
-  bSum(document.getElementById('csum'));document.getElementById('csum').innerHTML+='<div class="sr2"><span class="sk">الاسم</span><span class="sv2">'+nm+'</span></div><div class="sr2"><span class="sk">الموبايل</span><span class="sv2">'+ph+'</span></div>';
+  bSum(document.getElementById('csum'));
+  document.getElementById('csum').innerHTML+='<div class="sum-row"><span class="sum-k">الاسم</span><span class="sum-v">'+nm+'</span></div><div class="sum-row"><span class="sum-k">الموبايل</span><span class="sum-v">'+ph+'</span></div>';
   document.getElementById('wa-n').textContent=nm.split(' ')[0];document.getElementById('wa-d').textContent=S.dateL;document.getElementById('wa-t').textContent=S.time;document.getElementById('wa-s').textContent=S.svc;document.getElementById('wa-r').textContent=ref;
   var now=new Date();document.getElementById('wa-sent').textContent=ar(now.getHours())+':'+ar(String(now.getMinutes()).padStart(2,'0'))+' • ✓✓';
-  gStep(4);setTimeout(()=>showPush(nm,S.time),1200);
+  gStep(4);setTimeout(function(){showPush(nm,S.time);},1200);
 }
 function showPush(nm,tm){
   var el=document.createElement('div');el.className='push';
-  el.innerHTML='<div class="pi"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div>'+
-    '<div style="flex:1"><div class="ph">📅 موعد جديد تم حجزه!</div><div class="ps">'+nm.split(' ')[0]+' — '+tm+'</div></div><div style="font-size:10px;color:var(--mu)">الآن</div>';
-  document.body.appendChild(el);setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},4500);
+  el.innerHTML='<div class="push-ic"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.473 2 2 6.473 2 12c0 1.761.457 3.413 1.253 4.853L2 22l5.274-1.231C8.662 21.517 10.255 21.96 12 21.96 17.527 21.96 22 17.487 22 11.962 22 6.436 17.527 2 12 2z"/></svg></div>'+
+    '<div style="flex:1"><div class="push-t">📅 موعد جديد تم حجزه!</div><div class="push-s">'+nm.split(' ')[0]+' — '+tm+'</div></div>';
+  document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove();},5000);
 }
 function resetBk(){
   S={svc:null,p:null,date:null,dateL:null,time:null,step:4};
-  document.getElementById('pn').value='';document.getElementById('pp').value='';
-  document.getElementById('b1').disabled=true;document.getElementById('b2').disabled=true;document.getElementById('b3').disabled=true;
+  ['pn','pp','pno'].forEach(function(id){document.getElementById(id).value='';});
+  ['b1','b2','b3'].forEach(function(id){document.getElementById(id).disabled=true;});
   document.getElementById('tcrd').hidden=true;
-  document.querySelectorAll('.wso,.dbtn,.tbtn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.opt,.dbc,.tbc').forEach(function(b){b.classList.remove('on');});
   gStep(1);
 }
 bDates();
 </script>
+</body>
+</html>
